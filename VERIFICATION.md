@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-From the repository root run `make verify PYTHON=/path/to/python3`. It needs make, Python 3 and NumPy, and Pillow for the figure images; no downloads or searches are needed. It runs on one core in about 15 seconds and compares its complete output with the [expected transcript](evidence/expected.txt), then regenerates the two figure images and compares them with `paper/H36.png` and `paper/H392.png` byte for byte.
+From the repository root run `make verify PYTHON=/path/to/python3`. It needs make, Python 3 and NumPy, and Pillow for the figure images; no downloads or searches are needed. It runs on one core in about 15 seconds and compares its complete output with the [expected transcript](evidence/expected.txt), then regenerates the two figure images and compares their pixels with `paper/H36.png` and `paper/H392.png` (PNG bytes depend on the zlib version).
 
 The [verifier](evidence/verify.py) implements Theorem 7 of the paper with Sylvester's Hadamard matrix and the sign function $\sigma$ given there.
 
@@ -19,4 +19,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 10 release audit used GNU Make 3.81, Python 3.9.6 with NumPy 2.0.2 and Pillow 11.3.0, and pdfTeX 1.40.22 (TeX Live 2021). A clean copy reproduced `make verify` in 10.6 s and `make verify-full` in 93 s on one core, and two builds of the PDF were byte-identical. [Audit ledger](audit/LEDGER.md)
 
-The reading copy `paper/main.pdf` has SHA-256 `2ef92e3283137e934236f60dbf4b5584f70c63e27373e7fdc86dcb9f0718729c`.
+The reading copy `paper/main.pdf` has SHA-256 `f54b03cf8c75fb95fdebadca5960a9733f57b7d003d857e80430f47e083f0142`.

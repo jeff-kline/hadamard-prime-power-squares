@@ -1,6 +1,7 @@
 """Write the matrices of orders 36 and 392 as images for the paper (black = +1; each entry is a square of pixels).
 
 Usage: figures.py OUTDIR   writes OUTDIR/H36.png and OUTDIR/H392.png after checking H^T H = nI.
+       figures.py compare DIR1 DIR2   checks that the images in DIR1 and DIR2 have identical pixels.
 Rows and columns are in the order of Theorem 7 (Section 4): the pair (x, c) is row 2^s * index(x) + c, where the points x of
 F_{q^2} = F_p[X]/(f) are listed by their coordinate vectors in lexicographic order (verify.field_logs fixes f).
 """
@@ -29,7 +30,19 @@ def matrix(s, p):
     return H
 
 
+def compare(dir1, dir2):
+    """Compare the pixels of the figure images in two directories; PNG bytes depend on the zlib version."""
+    for name in ("H36.png", "H392.png"):
+        a = np.asarray(Image.open(os.path.join(dir1, name)))
+        b = np.asarray(Image.open(os.path.join(dir2, name)))
+        if a.shape != b.shape or not np.array_equal(a, b):
+            sys.exit("figure %s differs" % name)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "compare":
+        compare(sys.argv[2], sys.argv[3])
+        sys.exit(0)
     out = sys.argv[1]
     for s, p in ((2, 3), (3, 7)):
         H = matrix(s, p)

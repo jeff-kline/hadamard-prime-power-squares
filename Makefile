@@ -20,7 +20,7 @@ verify:
 	@cat build/verification.txt
 	@diff -u evidence/expected.txt build/verification.txt
 	@echo 'Verification transcript MATCH'
-	@cmp build/H36.png paper/H36.png && cmp build/H392.png paper/H392.png
+	@$(PYTHON) evidence/figures.py compare build paper
 	@echo 'Figure images regenerated: MATCH'
 
 # About two minutes on one core.
