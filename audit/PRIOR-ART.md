@@ -23,7 +23,30 @@ The delegated log records a failed positive control for `gh search code`. The AP
 - `butson_towers`: 2 hits, both `ajt60gaibb/OpenProblemsInNLA` FR-08 (Hadamard conjecture entry, last checked 2026-11-29). Read: lists Kolpakov's 34 orders and the order-4792 construction; nothing on $2^sq^2$.
 - `Leung Ma Schmidt hadamard`: 802 hits; first 15 screened. One relevant: `elder-plinius/V3R1T4S` record table for regular order $8836=4\cdot47^2$, listed as open on 2026-10-30. Theorem 1 gives order $16\cdot47^2$, not regular, so it does not touch that entry.
 - `hadamard "q^2" "v_2(q+1)"`: 0 hits.
-- `hadamard "8q^2"`, `hadamard "2^s q^2"`, `Kolpakov hadamard prime square`, `hadamard "half-lines" quaternion`: NOT PERFORMED (API rate limit). To rerun before any tag.
+- `hadamard "8q^2"`, `hadamard "2^s q^2"`, `Kolpakov hadamard prime square`, `hadamard "half-lines" quaternion`: NOT PERFORMED in the first pass (API rate limit); rerun in the pre-publication rescan below.
+
+## Pre-publication rescan (root agent, 2026-12-10, before public visibility)
+
+GitHub code search (`gh api search/code`, first 15 hits screened by path, relevant files read):
+
+- `hadamard "8q^2"`: 54 hits. One relevant: `arhancanli/quantavane-hadamard-family`, `paper/c1_note.tex`, Hadamard matrices of order $4(4q^2+3)$ for prime powers $q\equiv3\pmod 8$. Different orders; it cites Xia–Liu, Leung–Ma–Schmidt and Leung–Momihara–Xiang as the nearest families, consistent with our record.
+- `hadamard "2^s q^2"`: 0 hits.
+- `Kolpakov hadamard prime square`: 28 hits, all bibliography dumps, arXiv metadata or news digests; `icyklop/ai-math-catalogue` README read: no entry on $2^sq^2$.
+- `hadamard "half-lines" quaternion`: 17 hits, none on Hadamard constructions.
+- `Leung Ma Schmidt hadamard "7 mod 8"`: 2 hits (a search script for order 668, a review log); neither constructs $2^sq^2$.
+- `hadamard "v_2(q+1)"`: 0 hits.
+
+GitHub repository search (`gh search repos`, sorted by update): `hadamard prime power square`, `hadamard 4q^2`, `butson hadamard quaternion`, `hadamard matrices order`. The only hit was this repository.
+
+Hexagon: the all-submissions RSS feed covered only 2026-12-10 06:15–13:15 UTC (50 items, none relevant). The site search for "hadamard" listed the December 2026 Hadamard deposits; titles screened: 2612.00106 to 2612.01041. Read: 2612.00752 (partial Hadamard matrices, asymptotic), 2612.01003 (Hadamard sections of Paley matrices). None constructs orders $2^sq^2$.
+
+aiXiv: front page fetched; no Hadamard item.
+
+arXiv: the export API returned "Rate exceeded" twice (NOT PERFORMED). The math.CO listing for 2026-12-04 to 2026-12-10 (439 entries) was screened for Hadamard, Butson, difference families and quaternions: 2612.12658 (Đoković, Kotsireas, Kumar, Ó Catháin, Seberry, skew and symmetric Hadamard matrices), 2612.12372 (the same asymptotic result as Hexagon 2612.00752), 2612.11212 (difference families of block size 6). None constructs orders $2^sq^2$. Other arXiv categories were not screened.
+
+Works citing Leung, Ma and Schmidt (OpenAlex, 17 works, all titles screened). Two read at the abstract level: Leung and Momihara, *New constructions of Hadamard matrices* (JCTA 2020, arXiv 1809.05253), orders $4(uv+1)$ and $8(uv+1)$; Leung, Momihara and Xiang (arXiv 1907.02623), order $4(2q^2+1)$. Neither gives $2^sq^2$. The 2020 Xia–Xia–Seberry entry is already listed above.
+
+Outcome: no source found that states Theorem 1 for $s\ge3$ or the eigen-identity of Proposition 6.
 
 ## Not performed or not accessible
 

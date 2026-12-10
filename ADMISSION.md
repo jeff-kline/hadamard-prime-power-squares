@@ -6,7 +6,7 @@ December 10, 2026. This is the local candidate for version 0.1.0 of *Hadamard ma
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| P1 · Prior work and attribution | PARTIAL | Searches of 2026-12-10 found no statement of Theorem 1 for $s\ge3$; some searches were rate-limited and must be rerun before any tag. [Prior work](audit/PRIOR-ART.md) |
+| P1 · Prior work and attribution | PASS for the searched sources | The pre-publication rescan of 2026-12-10 (GitHub code and repositories, Hexagon, aiXiv, the arXiv math.CO listing, works citing Leung, Ma and Schmidt) found no statement of Theorem 1 for $s\ge3$. The arXiv API, the Xia–Liu papers and the 2021 Xia–Xia–Seberry full text were not accessible. [Prior work](audit/PRIOR-ART.md) |
 | A1 · Claims and verification | PASS | A separate proof review checked Sections 2–4 and found no gap; a claims review checked every surface and source sentence; findings were applied. [Audit ledger](audit/LEDGER.md) |
 | R1 · Reproduction and archive | PARTIAL | A clean copy reproduced both verification targets and the PDF. Public tag, archive byte comparison and DOI remain pending. [Verification](VERIFICATION.md) |
 
