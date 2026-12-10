@@ -1,0 +1,16 @@
+s=2 (N=2): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=3 (N=4): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=4 (N=8): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=5 (N=16): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=6 (N=32): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=7 (N=64): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=2 q=3 order 36: entries +-1: True; H^T H = 36 I exactly: True
+s=3 q=7 order 392: entries +-1: True; H^T H = 392 I exactly: True
+s=2 q=11 order 484: entries +-1: True; H^T H = 484 I exactly: True
+s=2 q=19 order 1444: entries +-1: True; H^T H = 1444 I exactly: True
+s=3 q=23 order 4232: entries +-1: True; H^T H = 4232 I exactly: True
+s=4 q=47 order 35344: Gram of transformed blocks = 35344 I at all 2209 frequencies: True (max deviation < 1e-6: True)
+s=5 q=31 order 30752: Gram of transformed blocks = 30752 I at all 961 frequencies: True (max deviation < 1e-6: True)
+s=3 q=7 order 392 [control: sigma negated on line class 0]: entries +-1: True; H^T H = 392 I exactly: False
+order 36: H^T H = 36 I; image written
+order 392: H^T H = 392 I; image written

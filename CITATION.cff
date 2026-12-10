@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the version used."
+title: "Hadamard matrices of order 2^s q^2 for prime powers q ≡ 3 (mod 4)"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/jeff-kline/hadamard-prime-power-squares"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - Hadamard matrices
+  - finite fields
+  - quaternions
+  - cyclotomic fields
+  - lines and half-lines

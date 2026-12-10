@@ -1,0 +1,4 @@
+s=8 (N=128): Lemma 1 (Phi isometry): True; <tau0,a0> = 0: True; gamma(N(tau0)+N(a0)) = 8/N: True; gamma N(Sigma') N(a0) = 8/N: True; Sigma' = sum of Y_c: True; Tr Re(conj(v) v') = (N^2/4) delta: True; all entries +-1: True
+s=3 q=343 order 941192: Gram of transformed blocks = 941192 I at all 117649 frequencies: True (max deviation < 1e-6: True)
+s=6 q=191 order 2334784: exact block correlations at shifts [(0, 0), (81, 3), (9, 29), (126, 173)]: True
+s=7 q=127 order 2064512: exact block correlations at shifts [(0, 0), (54, 2), (6, 19)]: True
