@@ -1,13 +1,21 @@
-# Release record
+# Admission record
 
-Current verdict: NOT YET ADMITTED
+**Current verdict: ADMITTED.** Version 0.1.0, 10 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review or a certificate of correctness. Independent expert review is pending.
 
-December 10, 2026. This is the local candidate for version 0.1.0 of *Hadamard matrices of order $2^sq^2$ for prime powers $q\equiv3\pmod 4$*. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
-
-| Gate | Result | Evidence |
+| Gate | State | Evidence |
 | --- | --- | --- |
-| P1 · Prior work and attribution | PASS for the searched sources | The pre-publication rescan of 2026-12-10 (GitHub code and repositories, Hexagon, aiXiv, the arXiv math.CO listing, works citing Leung, Ma and Schmidt) found no statement of Theorem 1 for $s\ge3$. The arXiv API, the Xia–Liu papers and the 2021 Xia–Xia–Seberry full text were not accessible. [Prior work](audit/PRIOR-ART.md) |
-| A1 · Claims and verification | PASS | A separate proof review checked Sections 2–4 and found no gap; a claims review checked every surface and source sentence; findings were applied. [Audit ledger](audit/LEDGER.md) |
-| R1 · Reproduction and archive | PARTIAL | A clean copy reproduced both verification targets and the PDF. Public tag, archive byte comparison and DOI remain pending. [Verification](VERIFICATION.md) |
+| P1, prior work | PASS for the searched scope | A pre-public rescan on 10 December 2026 of GitHub code and repositories, Hexagon, aiXiv, the arXiv math.CO listing for 4–10 December and the works citing Leung, Ma and Schmidt found no statement of Theorem 1 for $s\ge3$ or of Proposition 6. A cross-model review then showed that Xia, Xia and Seberry (2003) give order $4q^2$ for $q=7^r$ and $23^r$; the paper, README and abstract credit them. The arXiv API, the Xia–Liu papers and the 2021 Xia–Xia–Seberry full text were not accessible. [Prior work](audit/PRIOR-ART.md) |
+| A1, claim consistency | PASS | The author approved the title, abstract and README introduction on 10 December 2026, and later the same day the credit to the difference families of Leung, Ma and Schmidt and the sentence on Xia, Xia and Seberry. A proof review, a claims and citations review and a reproduction review (process-separated AI agents) checked the candidate; their findings were fixed. A cross-model review (Codex) corrected the density statement to an upper density. [Audit ledger](audit/LEDGER.md) |
+| R1, reproducibility and stewardship | PASS | `make verify` matched its transcript and regenerated the figure pixels in a clean extraction of the tagged commit, and the eight-page PDF rebuilt identically. The Zenodo ZIP matches the GitHub tag zipball byte for byte. [Verification](VERIFICATION.md) · [Corrections](CORRECTIONS.md) |
 
-The intended repository is `jeff-kline/hadamard-prime-power-squares`. The planned archive route uses Zenodo's GitHub integration. The author controls repository visibility, public push, tag, release and any result-site update, and enables the integration in Zenodo. Admission requires a public archive with verified version metadata and file identity.
+**Obstacle.** Leung, Ma and Schmidt (2006) remark that the cyclotomic approach seems to get harder as $s$ grows and that, to their knowledge, order $4q^2$ had no general construction for $q\equiv7\pmod 8$; Xia, Zuo, Xia and Seberry (2023) record the same exception. Theorem 1 gives one construction for every $s$.
+
+**Reach.** Corollary 2 lowers Kolpakov's bound on $\tau(q^2b)$ from exponent $2^s-2$ to $\max(2,s)$, and the share of primes $p$ with $\sup_j\tau(p^{2j})>L$ from $O(1/L)$ to an upper density of at most $2^{-L}$.
+
+GitHub published v0.1.0 on 10 December 2026 at 13:34 UTC (07:34 Chicago). The tag points to commit `ae493fd489ad33c3d71b61f0a7cdc3b29de5abce`. Zenodo lists 10 December 2026 as the publication date. [GitHub release](https://github.com/jeff-kline/hadamard-prime-power-squares/releases/tag/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.25053528) · [Concept DOI](https://doi.org/10.5281/zenodo.25053527)
+
+The GitHub zipball, downloaded twice, and the Zenodo file are 459663 bytes each. Their common SHA-256 is `775b4eab3a7e5ad2f04fa0a2a97a4342bae4084422ca50dbe478cbf046314cf0`. Zenodo's MD5 is `a8e8a20bedf53a6043c237256e0ea1ff`. The default branch carries the postpublication DOI and admission record.
+
+The site entry on [jeff-kline.github.io](https://jeff-kline.github.io/#project-hadamard-prime-power-squares) went live on 10 December 2026 (site commit `f6df57b`).
+
+The author approved the release notes, the tag and release, the site entry and the admission records on 10 December 2026.

@@ -2,6 +2,10 @@
 
 Jeffery Kline
 
+**Status: version 0.1.0 admitted 2026-12-10.** The archive has been verified. Independent expert review is pending.
+
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25053528.svg)](https://doi.org/10.5281/zenodo.25053528)
+
 Let $q\equiv3\pmod 4$ be a prime power, and let $2^s$ be the largest power of two dividing $q+1$. We construct a Hadamard matrix of order $2^s q^2$. Xia and Liu constructed Hadamard matrices of order $4q^2$ for every prime power $q\equiv1\pmod 4$ and every $q\equiv3\pmod 8$; the latter is our case $s=2$. For $q\equiv7\pmod 8$, Xia, Xia and Seberry obtained order $4q^2$ for the odd powers of 7 and of 23, and Leung, Ma and Schmidt for primes $q\equiv7\pmod{16}$ satisfying a Jacobi-sum condition; the latter noted that the cyclotomic approach seems to get harder as $s$ grows. The best order for all such $q$ that we found is Kolpakov's $2^{2^s-2}q^2$, from the difference families of Leung, Ma and Schmidt: $64q^2$ for $q\equiv7\pmod{16}$, where ours is $8q^2$. Many orders $2^s q^2$ were known individually; what is new is one explicit construction for all $q$. Its proof rests on one identity: on the $q+1$ lines of $\mathbb F_{q^2}$, the matrix of quadratic characters of determinants sends a function $Y$ with values in a generalized quaternion group to $Y\mu$, with $\mu$ a pure quaternion of norm $q$. Consequently $\tau(q^2)\le\max(2,v_2(q+1))$ for every odd prime power $q$, where $\tau(m)$ is the least $t$ with a Hadamard matrix of order $2^t m$ and $2^{v_2(n)}$ is the largest power of two dividing $n$. We checked the matrix by computer at eight orders up to 941192.
 
 ## What is new
@@ -25,8 +29,12 @@ Xiang built difference families from the lines and half-lines of $\mathbb F_{q^2
 
 Run `make verify` with Python 3, NumPy and Pillow to check, in exact integer arithmetic, the identities behind the proof for $2\le s\le7$; to build the matrices of orders 36, 392, 484, 1444 and 4232 and check $H^{\mathsf T}H$ exactly; to check the block correlations at every frequency at orders 35344 and 30752; to run a negative control; and to regenerate the two figure images and compare their pixels with the shipped images. It takes about 15 seconds on one core. Run `make verify-full` (about two minutes) to add $s=8$, the prime power $q=343$ (order 941192), and exact correlation checks at orders 2334784 ($s=6$) and 2064512 ($s=7$). Run `make paper` with pdfLaTeX to rebuild the paper. [Verification details](VERIFICATION.md)
 
-**Status.** Local release candidate for version 0.1.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
+**Status.** Version 0.1.0 was admitted on 10 December 2026 under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review. [Release record](ADMISSION.md)
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. Separate AI reviews checked the construction and the proof. Independent human expert review remains open. [Audit ledger](audit/LEDGER.md)
+
+## Citation
+
+Jeffery Kline, *Hadamard matrices of order* $2^s q^2$ *for prime powers* $q\equiv3\pmod 4$, version 0.1.0, [doi:10.5281/zenodo.25053528](https://doi.org/10.5281/zenodo.25053528). All versions: [doi:10.5281/zenodo.25053527](https://doi.org/10.5281/zenodo.25053527). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)

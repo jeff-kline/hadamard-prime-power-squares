@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper and identify the version used."
+message: "Please cite the version DOI of the release you use."
 title: "Hadamard matrices of order 2^s q^2 for prime powers q ≡ 3 (mod 4)"
 type: software
 version: "0.1.0"
@@ -8,6 +8,15 @@ authors:
   - family-names: Kline
     given-names: Jeffery
 license: GPL-3.0-only
+date-released: 2026-12-10
+doi: "10.5281/zenodo.25053528"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25053528"
+    description: "Version 0.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25053527"
+    description: "All versions"
 keywords:
   - Hadamard matrices
   - finite fields

@@ -19,4 +19,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 10 release audit used GNU Make 3.81, Python 3.9.6 with NumPy 2.0.2 and Pillow 11.3.0, and pdfTeX 1.40.22 (TeX Live 2021). A clean copy reproduced `make verify` in 10.6 s and `make verify-full` in 93 s on one core, and two builds of the PDF were byte-identical. [Audit ledger](audit/LEDGER.md)
 
-The reading copy `paper/main.pdf` has SHA-256 `7e1a51bb91892b247801314af20f6d6238a9e6c94ba41c4e2b8c56947f9d197b`.
+The tagged reading copy (v0.1.0) has SHA-256 `7e1a51bb91892b247801314af20f6d6238a9e6c94ba41c4e2b8c56947f9d197b`. On the default branch the title line also carries the version DOI, so the living `paper/main.pdf` has SHA-256 `6720d1889abad96b84dd8ffe48c6217e7aedd75b595a7d8fc99859441db63f9c`.
