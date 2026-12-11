@@ -22,6 +22,8 @@ The site entry on [jeff-kline.github.io](https://jeff-kline.github.io/#project-h
 
 The author approved the prose, the candidate push, the tag and release, and the site entry and admission records on 10 December 2026.
 
+Hexagon deposit: [hexagon:2612.01251v1](https://hexagonmath.org/abs/2612.01251), 11 December 2026, CC BY 4.0. Hexagon compiled it from the uploaded source, `main.tex` (byte-identical to `paper/main.tex`) and the two figure images; its text is identical to the admitted PDF apart from Hexagon's identifier stamp.
+
 ## Version 0.1.0
 
 **Verdict: ADMITTED.** Version 0.1.0, 10 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review or a certificate of correctness. Independent expert review is pending.

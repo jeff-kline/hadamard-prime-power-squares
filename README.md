@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 0.2.0 admitted 2026-12-10.** It adds a Lean formalization to version 0.1.0. The archive has been verified. Independent expert review is pending.
+**Status: version 0.2.0 admitted 2026-12-10.** It adds a Lean formalization to version 0.1.0. The archive has been verified. Independent expert review is pending. Also on [Hexagon](https://hexagonmath.org/abs/2612.01251).
 
 [![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25078834.svg)](https://doi.org/10.5281/zenodo.25078834)
 
@@ -40,4 +40,6 @@ Jeffery Kline directed the work and used AI in deriving, checking, formalizing a
 
 Jeffery Kline, *Hadamard matrices of order* $2^s q^2$ *for prime powers* $q\equiv3\pmod 4$, version 0.2.0, [doi:10.5281/zenodo.25078834](https://doi.org/10.5281/zenodo.25078834). Version 0.1.0: [doi:10.5281/zenodo.25053528](https://doi.org/10.5281/zenodo.25053528). All versions: [doi:10.5281/zenodo.25053527](https://doi.org/10.5281/zenodo.25053527). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
-The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
+The paper is also deposited on Hexagon as [hexagon:2612.01251](https://hexagonmath.org/abs/2612.01251) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
+The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
