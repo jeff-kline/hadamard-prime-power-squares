@@ -10,7 +10,7 @@ Version 0.2.0 adds a Lean 4 formalization of Theorem 1, Theorem 7, Lemmas 3–5 
 | --- | --- | --- |
 | P1, prior work | PASS for the searched scope | Version 0.2.0 makes no new priority claim. A short rescan on 10 December 2026 (GitHub repositories and code with controls, Kolpakov's repository, the Hexagon feed, the newest arXiv math.CO Hadamard items) found nothing new. Repeat if the tag is more than seven days later. [Search log](audit/P1-SEARCH-LOG.md) |
 | A1, claim consistency | PENDING | Prose checkpoint (new sentences only), then a claims review of the formalization wording. [Lean statement review](audit/lean-fidelity.md) |
-| R1, reproducibility | PENDING | `lake build PPSq` and the axiom report in the public workflow on the candidate commit; `make verify` and `make paper` in a clean extraction. [Verification](VERIFICATION.md) |
+| R1, reproducibility | PASS for the candidate | The public workflow built `lean/` and printed the axiom report on commit `581ae97` ([run 48715020062](https://github.com/jeff-kline/hadamard-prime-power-squares/actions/runs/48715020062)). In a clean extraction of the candidate, `make verify` matched its transcript and regenerated the figure pixels (12.6 s on one core), two `make paper` builds gave the pinned PDF, and every manifest hash matched. The archive checks follow the tag. [Verification](VERIFICATION.md) |
 
 Obstacle and reach: unchanged from version 0.1.0 (below); the formalization does not change the mechanism.
 

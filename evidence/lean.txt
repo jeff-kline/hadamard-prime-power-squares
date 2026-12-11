@@ -1,6 +1,7 @@
 Axiom report of `lake env lean PPSqAudit.lean` in lean/ (Lean v4.36.0, Mathlib v4.36.0).
-Source: GitHub Actions run 48707962279 of the development repository, commit 4842518, 10 December 2026 (success).
-The release copy differs from that commit only in comments (file headers of Defs, Statements, Theorems and PPSqAudit) and the package version in lakefile.toml.
+Source: GitHub Actions run 48715020062 of this repository (workflow `lean`), commit 581ae97, 10 December 2026 Chicago (success; placeholder check: "No placeholders found; every audited declaration uses only the standard axioms.").
+https://github.com/jeff-kline/hadamard-prime-power-squares/actions/runs/48715020062
+Run 48707962279 of the private development repository (commit 4842518) printed the same 33 lines.
 
 'PPSq.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PPSq.thm7' depends on axioms: [propext, Classical.choice, Quot.sound]
