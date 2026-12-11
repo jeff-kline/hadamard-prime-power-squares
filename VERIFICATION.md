@@ -24,3 +24,5 @@ The December 10 release audit used GNU Make 3.81, Python 3.9.6 with NumPy 2.0.2 
 The tagged reading copy (v0.1.0) has SHA-256 `7e1a51bb91892b247801314af20f6d6238a9e6c94ba41c4e2b8c56947f9d197b`. On the default branch the title line also carries the version DOI, so the living `paper/main.pdf` has SHA-256 `6720d1889abad96b84dd8ffe48c6217e7aedd75b595a7d8fc99859441db63f9c`.
 
 Version 0.2.0 candidate: source SHA-256 `d4cf0eb834a27ff7e9a10a627c745fdbe8565c6240d607599053a5e01960c5f2`, PDF SHA-256 `52e0d211b09f002d964af074d5fa9bf4cfddd54edd8041c43d8206cf47177e1e`. Two consecutive builds gave the same PDF. It adds Section 6 on the Lean formalization, a clause in the abstract, two references, a sentence on the role of AI and the new version line; no theorem or proof changed. The PDF has 9 pages, and every embedded font is Type 1.
+
+On the default branch the title line also carries the version 0.2.0 DOI: source SHA-256 `5b56b23b3cad9e6b16d794d6d2073b0aa2b139d23f14d1fa5e1cfc2b3921ff15`, PDF SHA-256 `8f6853bb40adf5bc82c826745a401b5df7ad09459978ab99040e6ed5cc611fa6`. The tagged reading copy (v0.2.0) is the candidate PDF above.

@@ -1,18 +1,26 @@
 # Admission record
 
-**Current verdict: ADMITTED for version 0.1.0. Version 0.2.0 is a release candidate and is not yet admitted.**
+**Current verdict: ADMITTED.** Version 0.2.0, 10 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review or a certificate of correctness. Independent expert review is pending.
 
-## Version 0.2.0 (candidate)
+## Version 0.2.0
 
 Version 0.2.0 adds a Lean 4 formalization of Theorem 1, Theorem 7, Lemmas 3–5 and Proposition 6 (`lean/`, Section 6 of the paper). No theorem or proof of version 0.1.0 changed.
 
 | Gate | State | Evidence |
 | --- | --- | --- |
-| P1, prior work | PASS for the searched scope | Version 0.2.0 makes no new priority claim. A short rescan on 10 December 2026 (GitHub repositories and code with controls, Kolpakov's repository, the Hexagon feed, the newest arXiv math.CO Hadamard items) found nothing new. Repeat if the tag is more than seven days later. [Search log](audit/P1-SEARCH-LOG.md) |
-| A1, claim consistency | PENDING | Prose checkpoint (new sentences only), then a claims review of the formalization wording. [Lean statement review](audit/lean-fidelity.md) |
-| R1, reproducibility | PASS for the candidate | The public workflow built `lean/` and printed the axiom report on commit `581ae97` ([run 48715020062](https://github.com/jeff-kline/hadamard-prime-power-squares/actions/runs/48715020062)). In a clean extraction of the candidate, `make verify` matched its transcript and regenerated the figure pixels (12.6 s on one core), two `make paper` builds gave the pinned PDF, and every manifest hash matched. The archive checks follow the tag. [Verification](VERIFICATION.md) |
+| P1, prior work | PASS for the searched scope | Version 0.2.0 makes no new priority claim. A short rescan on 10 December 2026 (GitHub repositories and code with controls, Kolpakov's repository, the Hexagon feed, the newest arXiv math.CO Hadamard items) found nothing new. [Search log](audit/P1-SEARCH-LOG.md) |
+| A1, claim consistency | PASS | The author approved the new abstract clause, Section 6 and the README text on 10 December 2026. A cold claims review compared every statement about the formalization with the Lean sources; it found that the first sketch of the Lean proof of Proposition 6 described a different route and that "admissible sign function" was undefined. Both were fixed, and the author approved the revised text. Two cold Codex reviews checked the formal statements against the paper. [Lean statement review](audit/lean-fidelity.md) · [Audit ledger](audit/LEDGER.md) |
+| R1, reproducibility and stewardship | PASS | The public workflow built `lean/` and printed the axiom report on commit `581ae97` ([run 48715020062](https://github.com/jeff-kline/hadamard-prime-power-squares/actions/runs/48715020062)). In a clean extraction of the candidate, `make verify` matched its transcript and figure pixels, two `make paper` builds gave the pinned PDF, and every manifest hash matched. The Zenodo ZIP matches the GitHub tag zipball byte for byte. [Verification](VERIFICATION.md) |
 
 Obstacle and reach: unchanged from version 0.1.0 (below); the formalization does not change the mechanism.
+
+GitHub published v0.2.0 on 10 December 2026 (Chicago). The tag points to commit `94bf62b6a6bbc9bccdca00cab21b20943a281ea1`. Zenodo lists 11 December 2026 (UTC) as the publication date. [GitHub release](https://github.com/jeff-kline/hadamard-prime-power-squares/releases/tag/v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.25078834) · [Concept DOI](https://doi.org/10.5281/zenodo.25053527)
+
+The GitHub zipball, downloaded twice, and the Zenodo file are 556134 bytes each. Their common SHA-256 is `9e2c88df1dfb941d9acc9b3af79dfc63b5cb1ddbed3baf54452163f39e1614b4`. Zenodo's MD5 is `47e4303ca76a3a9f702bb7ea97e1d31f`. `git archive v0.2.0` (zip, twice) gives SHA-256 `671d426ca1cb0f90880bc7faa8791cf18f9d36be30656cc2d3a6cd2af108edd8`. The default branch carries the postpublication DOI and admission record.
+
+The site entry on [jeff-kline.github.io](https://jeff-kline.github.io/#project-hadamard-prime-power-squares) links the version 0.2.0 DOI and says that the construction and its proof are formalized in Lean (site commit `0451137`).
+
+The author approved the prose, the candidate push, the tag and release, and the site entry and admission records on 10 December 2026.
 
 ## Version 0.1.0
 

@@ -8,7 +8,15 @@ authors:
   - family-names: Kline
     given-names: Jeffery
 license: GPL-3.0-only
+date-released: 2026-12-10
+doi: "10.5281/zenodo.25078834"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25078834"
+    description: "Version 0.2.0"
+  - type: doi
+    value: "10.5281/zenodo.25053528"
+    description: "Version 0.1.0"
   - type: doi
     value: "10.5281/zenodo.25053527"
     description: "All versions"
