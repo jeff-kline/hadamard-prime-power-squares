@@ -1,4 +1,4 @@
-.PHONY: verify verify-full paper
+.PHONY: verify verify-full paper lean
 PYTHON ?= python3
 PDFLATEX ?= pdflatex
 export SOURCE_DATE_EPOCH = 1796904000
@@ -37,3 +37,7 @@ paper:
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	cp build/main.pdf paper/main.pdf
+
+# Needs elan (Lean toolchain manager); downloads Mathlib build files on first use.
+lean:
+	cd lean && lake exe cache get && lake build PPSq && lake env lean PPSqAudit.lean

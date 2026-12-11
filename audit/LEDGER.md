@@ -12,3 +12,10 @@ Three separate, read-only AI reviews examined a frozen copy of the candidate: th
 | Is prior work searched? | PARTIAL. See [PRIOR-ART.md](PRIOR-ART.md). Four GitHub code searches and an arXiv listing query were rate-limited and are recorded as not performed; they must be rerun before any tag. |
 
 Attribution of the result: the construction and proof came from three Fable sessions (F1–F3) in the author's research campaign on Kolpakov's Butson mechanism; F3 produced Theorem 7. The coordinating Claude session audited the proof, wrote the verifier and assembled the release under the author's direction.
+
+## Version 0.2.0 candidate, December 10, 2026
+
+| Question | Finding and disposition |
+| --- | --- |
+| Do the formal statements say what the paper says? | PASS WITH NOTES after one correction. A cold review by three Codex agents found that the first statement of Theorem 7 fixed one sign function; it was generalized, three missing interfaces were added, and a second review passed. The final statements equal the reviewed text, 18 of 18. [Lean statement review](lean-fidelity.md) |
+| Are the formal proofs complete? | PASS. No `sorry`, `admit`, `native_decide` or `axiom` in `lean/`; every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound` (run 48707962279 of the development repository). |

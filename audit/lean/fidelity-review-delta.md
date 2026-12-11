@@ -1,0 +1,35 @@
+# Statement-fidelity recheck
+
+**PASS WITH NOTES.** The revised Theorem 7 covers every admissible sign function in the paper, including the choice at $q=11$ that exposed the original restriction. The new declarations supply Lemma 3’s orthonormal-basis assertion, Lemma 5’s signed shift, and the assertion that the norm generates the base-field units. Two declarations have valid additional generality. No changed theorem has a false conclusion or impossible hypotheses.
+
+This compares the nine new or changed declarations between Lean revisions `72aab94` and `124524825d27824a2b8917dfbbddb6f4239b70a3` against release `045b1a7558d8ecc823faa99d84c0603977e707a0`, paper version 0.1.0. Paper locations below refer to `paper/main.tex`. The verdict evaluates statements. The proof bodies remain `sorry`.
+
+| Lean name | Paper location | Judgment | Reason |
+|---|---|---|---|
+| `IsAdmSigma` | §3, lines 236–248; §4, lines 330–339, 467–468 | EQUAL | The three clauses require signs, the odd extension, and exactly the prescribed quaternion sum over $0,\ldots,q$. On the construction domain these are equivalent in both directions to the paper’s conditions on field points. |
+| `Fv` | Theorem 7, lines 341–345 | EQUAL | At a nonzero point the supplied sign is evaluated at the same exponent as $Y$, giving $Y(x)v(\tau_0+\sigma(x)a_0)$. At zero the value is $\Sigma v a_0$ for every choice of signs. |
+| `Hmat` | Theorem 7, lines 346–349 | EQUAL | Passes the supplied sign function through to the entry $\Phi_c(F_v(x'-x))$ with the stated row and column indices. |
+| `gpow_card_add_one` | §3, lines 235–238 | EQUAL | The same scalar $c$ satisfies $z^{q+1}=(c,0)$, $\eta(c)=-1$, and every nonzero base-field element is a power of $c$. The character condition excludes $c=0$. Its order is $(q^2-1)/(q+1)=q-1$. |
+| `C_shift` | Lemma 5, lines 240–252, 261–269 | STRONGER | The displayed equation is $(TCf)(r)=-(CTf)(r)$, equivalently $CT=-TC$. The paper takes values in a real vector space. Lean permits every additive commutative group because the kernel has integer coefficients. |
+| `bvec_orthonormal` | Lemma 3, lines 159–170, 175–187 | EQUAL | The indices $m+1,n+1$ cover exactly $1,\ldots,N/2$. Half the cyclotomic-field trace of $\gamma b_{m+1}b_{n+1}$ is the real-subfield trace, giving the identity Gram matrix. |
+| `bvec_span` | Lemma 3, lines 166–170, 185–188 | EQUAL | Reconstructs each conjugation-fixed $x$ with its rational coefficients $\operatorname{Tr}_{K/\mathbb Q}(\gamma x b_m)$. Together with the Gram identity this supplies spanning and linear independence. |
+| `sigmaR_adm` | §4, example at lines 330–339 | STRONGER | Proves admissibility of the printed example for every natural $q\equiv3\pmod4$ with $s=v_2(q+1)$. The calculation also works for values such as $q=15$, for which no field is needed. |
+| `thm7` | Theorem 7, lines 341–349; closing remark, lines 464–468 | EQUAL | Universally quantifies over the admissible sign function and the Hadamard seed. The same sign argument appears in both the entry condition and the column Gram condition. Both index sets have size $q^2\cdot4(N/2)=2^s q^2$. |
+
+## Why the sign functions agree in both directions
+
+Write $D=q+1$ and fix a generator $z$ of $\mathbb F_{q^2}^{\times}$. Applying the shift condition twice gives $\sigma(r+2D)=\sigma(r)$. Since $q-1$ is even, $2D$ divides $(q-1)D=q^2-1$. Equal powers of $z$ therefore have equal signs. Every point has a natural exponent representative, so evaluating at `expo z x` defines the sign at each nonzero point, including points initially described by negative exponents.
+
+For any $a\in\mathbb F_q^\times$, write $a=(z^D)^k$. The norm $z^D$ generates the scalar units and has quadratic character $-1$. Consequently $\sigma(r+kD)=(-1)^k\sigma(r)=\eta(a)\sigma(r)$. This gives scalar oddness. Conversely, pulling any odd field sign function back along $r\mapsto z^r$ yields the stated shift law by taking $a=z^D$. The representative sum is identical under these inverse correspondences. `IsAdmSigma` imposes that one sum, leaving the distribution of signs among representatives free. The $Y$ factor in `Fv` also descends, since shifting by $D$ multiplies it by $\zeta^{D/2}=\zeta^{N\nu}=-1$, with $\nu=D/2^s$ odd.
+
+The example provides a witness for all the arithmetic inputs to `sigmaR_adm`. In a class $r=2^s m+c$, the product $\sigma(r)Y(r)$ gives $+Y_c$ for $(\nu+1)/2$ values of $m$ and $-Y_c$ for the remaining $(\nu-1)/2$. Each class leaves one $Y_c$, and summing over classes gives $\Sigma$. Outside the representatives the factor $(-1)^{\lfloor r/D\rfloor}$ implements the required shift.
+
+**Regression check at $q=11$.** Here $s=2$. Exponents $0,4,8$ have $Y$ values $1,-1,1$. Swapping the example’s signs at $0$ and $8$ preserves the sum and changes the $j$ entry for $v=1$ and $x'-x=1$ from $-1$ to $+1$. Both choices satisfy the revised hypothesis. An exact enumeration of the $2^{12}$ representative sign assignments finds 81 admissible ones: in each of four independent quaternion directions, exactly one of the three contributions must be negative. This gives $3^4$ choices, all covered by `thm7`.
+
+## Signed shift, basis and non-vacuity
+
+**The shift uses natural-number addition.** The precise term at `Statements.lean:44` is `f ((r' : ℕ) + 1)`. At $r'=q$ it evaluates to $f(q+1)=-f(0)$. Reindexing the representatives across this endpoint also multiplies the determinant character by $\eta(z^{q+1})=-1$, as required in the proof of Lemma 5. As a check sensitive to the cast, take $q=3$, $z=1+\iota$ with $\iota^2=-1$, and integer values $(1,0,0,0)$ on the representatives, extended oddly. At $r=0$ both sides of `C_shift` evaluate to $-1$. Wrapping the argument modulo four before evaluating $f$ would give $+1$ on the right. The theorem’s typeclass is `AddCommGroup`; the docstring’s “any additive group” should be read with that commutativity qualification.
+
+**The fixed-field condition selects exactly $K$.** For $s\ge2$, conjugation sends $\zeta$ to $\zeta^{-1}$. Over $K=\mathbb Q(\zeta+\zeta^{-1})$, the nonreal $\zeta$ satisfies $X^2-(\zeta+\zeta^{-1})X+1=0$, so $L=\mathbb Q(\zeta)$ is quadratic over $K$ and the fixed field is $K$. Both $\gamma$ and the $b_m$ are fixed. The half-trace used in both declarations is therefore exactly the required trace on each product. Orthonormality gives independence by pairing a linear relation with each $b_n$. The expansion in `bvec_span` supplies the other basis condition. At $s=2$, $N/2=1$, $\gamma=b_1=1$ and $x=1$ is a nonzero witness.
+
+**The construction hypotheses can hold simultaneously.** At $q=3$ the above generator has $z^4=-1$ and $z^8=1$. Its norm generates $\mathbb F_3^\times$. Take $s=2$, seed $[1]$, and the example’s signs, all positive on the four representatives and extended oddly. These supply every hypothesis of `thm7`. Nonprime field orders also occur: $q=27=3^3$ gives $s=2$, $\nu=7$, a cyclic multiplicative group in the quadratic extension, and the same order-one seed. The added header notes describe these constructions on the paper’s domain, including the exponent period, the two index types and the degenerate values below $s=2$.

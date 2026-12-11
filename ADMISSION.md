@@ -1,6 +1,22 @@
 # Admission record
 
-**Current verdict: ADMITTED.** Version 0.1.0, 10 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review or a certificate of correctness. Independent expert review is pending.
+**Current verdict: ADMITTED for version 0.1.0. Version 0.2.0 is a release candidate and is not yet admitted.**
+
+## Version 0.2.0 (candidate)
+
+Version 0.2.0 adds a Lean 4 formalization of Theorem 1, Theorem 7, Lemmas 3–5 and Proposition 6 (`lean/`, Section 6 of the paper). No theorem or proof of version 0.1.0 changed.
+
+| Gate | State | Evidence |
+| --- | --- | --- |
+| P1, prior work | PASS for the searched scope | Version 0.2.0 makes no new priority claim. A short rescan on 10 December 2026 (GitHub repositories and code with controls, Kolpakov's repository, the Hexagon feed, the newest arXiv math.CO Hadamard items) found nothing new. Repeat if the tag is more than seven days later. [Search log](audit/P1-SEARCH-LOG.md) |
+| A1, claim consistency | PENDING | Prose checkpoint (new sentences only), then a claims review of the formalization wording. [Lean statement review](audit/lean-fidelity.md) |
+| R1, reproducibility | PENDING | `lake build PPSq` and the axiom report in the public workflow on the candidate commit; `make verify` and `make paper` in a clean extraction. [Verification](VERIFICATION.md) |
+
+Obstacle and reach: unchanged from version 0.1.0 (below); the formalization does not change the mechanism.
+
+## Version 0.1.0
+
+**Verdict: ADMITTED.** Version 0.1.0, 10 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision, not peer review or a certificate of correctness. Independent expert review is pending.
 
 | Gate | State | Evidence |
 | --- | --- | --- |

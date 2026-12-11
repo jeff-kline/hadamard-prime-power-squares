@@ -13,6 +13,8 @@ The [verifier](evidence/verify.py) implements Theorem 7 of the paper with Sylves
 
 Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages geometry, amsmath, amssymb, amsthm, booktabs, graphicx, hyperref), using two passes and a fixed timestamp.
 
+**Lean.** The directory `lean/` builds with `lake build PPSq` (Lean v4.36.0, Mathlib v4.36.0, revision `fc4f59e`); `make lean` runs the build and `lake env lean PPSqAudit.lean`, which prints the axioms of each principal theorem. The workflow `.github/workflows/lean.yml` runs the same steps on GitHub and fails on any `sorry`, `admit`, `native_decide` or `axiom` declaration, or on any axiom other than `propext`, `Classical.choice` and `Quot.sound`. The expected report is in `evidence/lean.txt`; it comes from run 48707962279 of the private development repository (commit `4842518`), whose Lean files differ from `lean/` only in file-header comments and the package version. A run of the public workflow on the candidate commit is required before the tag. [Lean README](lean/README.md) · [Statement review](audit/lean-fidelity.md)
+
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
 ## Candidate replay
@@ -20,3 +22,5 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 The December 10 release audit used GNU Make 3.81, Python 3.9.6 with NumPy 2.0.2 and Pillow 11.3.0, and pdfTeX 1.40.22 (TeX Live 2021). A clean copy reproduced `make verify` in 10.6 s and `make verify-full` in 93 s on one core, and two builds of the PDF were byte-identical. [Audit ledger](audit/LEDGER.md)
 
 The tagged reading copy (v0.1.0) has SHA-256 `7e1a51bb91892b247801314af20f6d6238a9e6c94ba41c4e2b8c56947f9d197b`. On the default branch the title line also carries the version DOI, so the living `paper/main.pdf` has SHA-256 `6720d1889abad96b84dd8ffe48c6217e7aedd75b595a7d8fc99859441db63f9c`.
+
+Version 0.2.0 candidate: source SHA-256 `d4cf0eb834a27ff7e9a10a627c745fdbe8565c6240d607599053a5e01960c5f2`, PDF SHA-256 `52e0d211b09f002d964af074d5fa9bf4cfddd54edd8041c43d8206cf47177e1e`. Two consecutive builds gave the same PDF. It adds Section 6 on the Lean formalization, a clause in the abstract, two references, a sentence on the role of AI and the new version line; no theorem or proof changed. The PDF has 9 pages, and every embedded font is Type 1.

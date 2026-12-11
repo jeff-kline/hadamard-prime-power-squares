@@ -60,3 +60,17 @@ Conclusion: s = 3 (8q^2? no: this is 4q^2 at q = 7 mod 16) is not known uncondit
 - GitHub code search is non-functional for the relevant repos (control failed); repo-level grep done only on butson_towers theory/ and manuscripts/, not certificates/, lean/, release/, search/.
 - Hexagon: RSS only covers the last ~8 hours; the HTML search list was read only to ~49 results; no since-2026-11-25 full crawl. Kolpakov's Hexagon revisions of 2026-12-10 (commit 1ce1912 "Prepare Hexagon revisions") are in the repo but their text (release/hexagon_manuscripts_20261210) was not read.
 - Zenodo/aiXiv searches are keyword-based with noisy ranking; absence of hits is "not found in the searched corpus", not proof of absence.
+
+## Version 0.2.0 rescan, 10 December 2026 (late evening, Chicago)
+
+Version 0.2.0 adds a Lean formalization and makes no new priority claim. Short rescan:
+
+| # | Tool | Query | Result |
+|---|---|---|---|
+| R1 | `gh search repos` | control `hadamard-prime-power-squares` | hit (this repository): search works |
+| R2 | `gh search repos` | `hadamard`, updated since 2026-12-09 (30 results) | screened by title and description: orders 2956, 2396, 6876, mod-512 constructions, Lean4Human items, quantization code, the author's own releases; none constructs orders $2^sq^2$ |
+| R3 | `gh search code` | control `CirculantHadamard --owner openai` | 3 hits: code search works (a phrase from this README did not yet return the new repository) |
+| R4 | `gh search code` | `Hadamard "2^s q^2"`; `Hadamard "v_2(q+1)"`; `"generalized quaternion" Hadamard "q^2"` | generic notes and RSS dumps only |
+| R5 | GitHub API | commits to `sashakolpakov/butson_towers` since 2026-12-10 | none after `1ce1912`, the commit already cited |
+| R6 | Hexagon RSS | all items, 10 Dec 20:24 – 11 Dec 04:16 GMT (50) | no title on Hadamard matrices, quaternions or difference families |
+| R7 | arXiv export API | `all:Hadamard AND cat:math.CO`, newest 15 | the two newest items (2612.12658, 2612.12372) were already screened for version 0.1.0; none constructs orders $2^sq^2$ |

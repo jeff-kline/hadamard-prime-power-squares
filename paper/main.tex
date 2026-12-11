@@ -24,11 +24,11 @@
 \newcommand{\OC}{\'O Cath\'ain}
 \title{Hadamard matrices of order $2^sq^2$\\for prime powers $q\equiv3\pmod 4$}
 \author{Jeffery Kline}
-\date{Version 0.1.0, 10 December 2026\quad\small\href{https://doi.org/10.5281/zenodo.25053528}{doi:10.5281/zenodo.25053528}}
+\date{Version 0.2.0, 10 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $q\equiv3\pmod4$ be a prime power, and let $2^s$ be the largest power of two dividing $q+1$. We construct a Hadamard matrix of order $2^sq^2$. Xia and Liu constructed Hadamard matrices of order $4q^2$ for every prime power $q\equiv1\pmod4$ and every $q\equiv3\pmod8$; the latter is our case $s=2$. For $q\equiv7\pmod8$, Xia, Xia and Seberry obtained order $4q^2$ for the odd powers of 7 and of 23, and Leung, Ma and Schmidt for primes $q\equiv7\pmod{16}$ satisfying a Jacobi-sum condition; the latter noted that the cyclotomic approach seems to get harder as $s$ grows. The best order for all such $q$ that we found is Kolpakov's $2^{2^s-2}q^2$, from the difference families of Leung, Ma and Schmidt: $64q^2$ for $q\equiv7\pmod{16}$, where ours is $8q^2$. Many orders $2^sq^2$ were known individually; what is new is one explicit construction for all $q$. Its proof rests on one identity: on the $q+1$ lines of $\F_{q^2}$, the matrix of quadratic characters of determinants sends a function $Y$ with values in a generalized quaternion group to $Y\mu$, with $\mu$ a pure quaternion of norm $q$. Consequently $\tau(q^2)\le\max(2,v_2(q+1))$ for every odd prime power $q$, where $\tau(m)$ is the least $t$ with a Hadamard matrix of order $2^tm$ and $2^{v_2(n)}$ is the largest power of two dividing $n$. We checked the matrix by computer at eight orders up to 941192.
+Let $q\equiv3\pmod4$ be a prime power, and let $2^s$ be the largest power of two dividing $q+1$. We construct a Hadamard matrix of order $2^sq^2$. Xia and Liu constructed Hadamard matrices of order $4q^2$ for every prime power $q\equiv1\pmod4$ and every $q\equiv3\pmod8$; the latter is our case $s=2$. For $q\equiv7\pmod8$, Xia, Xia and Seberry obtained order $4q^2$ for the odd powers of 7 and of 23, and Leung, Ma and Schmidt for primes $q\equiv7\pmod{16}$ satisfying a Jacobi-sum condition; the latter noted that the cyclotomic approach seems to get harder as $s$ grows. The best order for all such $q$ that we found is Kolpakov's $2^{2^s-2}q^2$, from the difference families of Leung, Ma and Schmidt: $64q^2$ for $q\equiv7\pmod{16}$, where ours is $8q^2$. Many orders $2^sq^2$ were known individually; what is new is one explicit construction for all $q$. Its proof rests on one identity: on the $q+1$ lines of $\F_{q^2}$, the matrix of quadratic characters of determinants sends a function $Y$ with values in a generalized quaternion group to $Y\mu$, with $\mu$ a pure quaternion of norm $q$. Consequently $\tau(q^2)\le\max(2,v_2(q+1))$ for every odd prime power $q$, where $\tau(m)$ is the least $t$ with a Hadamard matrix of order $2^tm$ and $2^{v_2(n)}$ is the largest power of two dividing $n$. We checked the matrix by computer at eight orders up to 941192, and the construction and the proof of Theorem~\ref{th:main} are formalized in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -135,7 +135,8 @@ matrices~\cite{KolpakovButson} suggested looking for such an identity.
 Section~\ref{sec:quaternions} sets up the quaternions and the trace form,
 Section~\ref{sec:eigen} proves the identity, Section~\ref{sec:construction}
 gives the construction and the proof of Theorem~\ref{th:main}, and
-Section~\ref{sec:computation} records computer checks.
+Section~\ref{sec:computation} records computer checks, and
+Section~\ref{sec:lean} describes the Lean formalization.
 
 \section{Quaternions over a real cyclotomic field}\label{sec:quaternions}
 
@@ -531,10 +532,36 @@ coordinates. Both matrices were checked to satisfy $H\tr H=nI$ exactly.}
 \label{fig:matrices}
 \end{figure}
 
+\section{Lean formalization}\label{sec:lean}
+
+The directory \texttt{lean/} of the release repository contains a proof of
+Theorem~\ref{th:main} in Lean~4 with Mathlib \cite{lean4,mathlib}. Its
+statement takes no hypotheses beyond those of Theorem~\ref{th:main}: for
+every prime power $q\equiv3\pmod4$ it gives an integer matrix of order
+$2^{v_2(q+1)}q^2$ that satisfies Mathlib's definition of a Hadamard matrix.
+The formal statements also cover Lemmas~\ref{lem:basis}, \ref{lem:signs}
+and~\ref{lem:C}, Proposition~\ref{prop:eigen}, and
+Theorem~\ref{th:explicit} for every Hadamard matrix of order $N/2$ and
+every odd sign function $\sigma$ with $\sum_{r=0}^{q}\sigma(z^r)Y(z^r)=\Sigma$,
+as in the remark after its proof. Corollary~\ref{cor:tau} and the
+computations of Section~\ref{sec:computation} are not formalized. The
+formalization writes $\F_{q^2}$ as pairs over $\F_q$, $\Q(\zeta)$ as
+$\Q[X]/(X^N+1)$, and a quaternion over $K$ as a pair of elements of
+$\Q(\zeta)$, as in Section~\ref{sec:quaternions}. Its proof of
+Proposition~\ref{prop:eigen} does not use eigenspaces of $T$. Put
+$\mu=(CY)(1)$. The symmetry
+$\eta(\det(1,z^{q+1-r}))=(-1)^r\eta(\det(1,z^r))$ shows that $\mu$ is pure
+and gives a second conjugation property of $\mu$; with these, $CT=-TC$
+yields $(CY)(z^r)=Y(z^r)\mu$ by induction on $r$. Finally $C^2=-qI$ gives
+$\Nm(\mu)=q$. Each formal theorem depends
+only on Lean's standard axioms.
+
 \section*{Role of AI}
 
-AI assisted the derivations, the computer verification, the literature
-search and the exposition under the author's direction. Process-separated
+AI assisted the derivations, the computer verification, the formalization,
+the literature search and the exposition under the author's direction. The
+Lean kernel checks the formal proofs; process-separated AI reviews compared
+the formal statements with this paper. Process-separated
 AI reviews checked the proofs and certificates; they are not independent
 expert peer review, and no independent human expert has examined the
 proofs. The release repository records the sources, the reviews and their
@@ -564,8 +591,10 @@ order $4p^2$ obtained from Jacobi sums of order 16, \emph{J. Combin. Theory
 Ser. A} 113 (2006), 822--838.
 \bibitem{Livinskyi} I.~Livinskyi, Asymptotic existence of Hadamard matrices,
 M.Sc. thesis, University of Manitoba, 2012.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020, 367--381.
 \bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, The large sieve,
 \emph{Mathematika} 20 (1973), 119--134.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. \textbf{12699} (2021), 625--635.
 \bibitem{Wallis} J.~S.~Wallis, On the existence of Hadamard matrices,
 \emph{J. Combin. Theory Ser. A} 21 (1976), 188--195.
 \bibitem{XL91} M.~Y.~Xia and G.~Liu, An infinite class of supplementary
